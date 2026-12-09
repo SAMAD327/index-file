@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Cab - Taxi Company HTML5 Template</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        cab: {
+                            yellow: '#FACC15',
+                            amber: '#EAB308',
+                            gold: '#CA8A04',
+                            dark: '#1C1D21',
+                            charcoal: '#242529',
+                            muted: '#6B7280',
+                            soft: '#F9FAFB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom print rules so the Official Booking Receipt prints cleanly */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #bookingModal, #bookingModal * {
+                visibility: visible !important;
+            }
+            #bookingModal {
+                position: fixed !important;
+                inset: 0 !important;
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #printableReceipt {
+                box-shadow: none !important;
+                border: 2px solid #1C1D21 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+        }
+
+        /* Subtle yellow underline accent matching template */
+        .nc-title-border {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .nc-title-border::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 48px;
+            height: 3px;
+            background-color: #FACC15;
+        }
+        .nc-title-border-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="bg-white text-cab-dark font-sans antialiased selection:bg-cab-yellow selection:text-cab-dark overflow-x-hidden">
+
+    <!-- ==================== 1. TOP UTILITY BAR ==================== -->
+    <div class="bg-white border-b border-gray-200 text-xs text-gray-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex flex-wrap items-center justify-between gap-2">
+            <!-- Left: Social Icons -->
+            <div class="flex items-center gap-4">
+                <a href="#social-facebook" onclick="openUtilityModal('Facebook', 'Follow National Cab on Facebook for daily yellow cab promotions and city route alerts.')" aria-label="Facebook" class="text-gray-500 hover:text-cab-gold transition">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#social-google" onclick="openUtilityModal('Google+', 'Connect with National Cab on Google for verified rider reviews and instant dispatch updates.')" aria-label="Google+" class="text-gray-500 hover:text-cab-gold transition">
+                    <i class="fa-brands fa-google-plus-g text-sm"></i>
+                </a>
+                <a href="#social-tumblr" onclick="openUtilityModal('Tumblr', 'Explore National Cab stories, road trip guides, and fleet snapshots on Tumblr.')" aria-label="Tumblr" class="text-gray-500 hover:text-cab-gold transition">
+                    <i class="fa-brands fa-tumblr"></i>
+                </a>
+                <a href="#social-dribbble" onclick="openUtilityModal('Dribbble', 'View National Cab UI & fleet branding showcases.')" aria-label="Dribbble" class="text-gray-500 hover:text-cab-gold transition">
+                    <i class="fa-brands fa-dribbble"></i>
+                </a>
+                <a href="#social-twitter" onclick="openUtilityModal('Twitter', 'Follow @NationalCab on Twitter for live traffic advisories and 24/7 cab availability.')" aria-label="Twitter" class="text-gray-500 hover:text-cab-gold transition">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+            </div>
+
+            <!-- Right: Enquiry / Cancellation / Booking Status / Tariffs -->
+            <div class="flex items-center divide-x divide-gray-200 font-medium">
+                <button type="button" onclick="openUtilityModal('Enquiry', 'Have a question about group rides, airport meet & greet, or custom routes? Call +(01) 123 456 789 or use our enquiry desk.')" class="pr-3 hover:text-cab-gold transition">
+                    Enquiry
+                </button>
+                <button type="button" onclick="openUtilityModal('Cancellation', 'Trips can be cancelled free of charge up to 30 minutes prior to pickup. Enter your booking reference to check cancellation terms.')" class="px-3 hover:text-cab-gold transition">
+                    Cancellation
+                </button>
+                <button type="button" onclick="openUtilityModal('Booking Status', 'All newly booked rides are immediately confirmed and assigned a yellow cab unit. Submit the Book For a Ride bar to generate your live receipt.')" class="px-3 hover:text-cab-gold transition">
+                    Booking Status
+                </button>
+                <button type="button" onclick="switchTemplateView('home', 'tariffs-section')" class="pl-3 hover:text-cab-gold transition">
+                    Tariffs
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. HEADER & NAVIGATION BAR ==================== -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <!-- Middle Brand + Location + Phone Row -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Logo: National Cab / Always there for you -->
+            <button type="button" onclick="switchTemplateView('home')" class="flex items-center gap-3 text-left group">
+                <div class="w-12 h-12 rounded-md bg-cab-yellow text-cab-dark flex items-center justify-center border border-cab-amber shadow-sm group-hover:bg-cab-amber transition">
+                    <i class="fa-solid fa-taxi text-2xl"></i>
+                </div>
+                <div>
+                    <div class="font-heading text-2xl font-extrabold tracking-tight text-cab-dark leading-none">
+                        National <span class="text-cab-amber">Cab</span>
+                    </div>
+                    <div class="text-[11px] font-semibold text-gray-500 tracking-wide mt-1">
+                        Always there for you
+                    </div>
+                </div>
+            </button>
+
+            <!-- Right Contact Blocks: Location & Call Us Any Time -->
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-6 sm:gap-8 text-xs">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-yellow-50 border border-cab-yellow text-cab-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-cab-dark uppercase tracking-wider text-[11px]">Location</div>
+                        <div class="text-gray-600 font-medium">A12 - Design Street, Omaha, United States</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-yellow-50 border border-cab-yellow text-cab-gold flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-cab-dark uppercase tracking-wider text-[11px]">Phone</div>
+                        <a href="tel:+01123456789" class="text-gray-600 hover:text-cab-gold font-semibold transition">
+                            Call Us Any Time: +(01) 123 456 789
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Primary Navigation Strip -->
+        <div class="bg-cab-dark text-white border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14">
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-1 text-xs font-bold uppercase tracking-wider">
+                    <!-- Home Dropdown (Home 1, Home 2) -->
+                    <div class="relative group">
+                        <button type="button" onclick="switchTemplateView('home')" data-nav="home" class="nc-nav-btn px-3.5 py-4 text-cab-yellow border-b-2 border-cab-yellow flex items-center gap-1.5 transition">
+                            <span>Home</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div class="hidden group-hover:block absolute left-0 top-full w-44 bg-white text-cab-dark shadow-xl border-t-2 border-cab-yellow py-1.5 z-50 rounded-b-md">
+                            <button type="button" onclick="switchTemplateView('home')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                Home 1
+                            </button>
+                            <button type="button" onclick="switchTemplateView('home2')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                Home 2
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="switchTemplateView('about')" data-nav="about" class="nc-nav-btn px-3.5 py-4 text-gray-200 hover:text-cab-yellow border-b-2 border-transparent transition">
+                        About Us
+                    </button>
+
+                    <button type="button" onclick="switchTemplateView('services')" data-nav="services" class="nc-nav-btn px-3.5 py-4 text-gray-200 hover:text-cab-yellow border-b-2 border-transparent transition">
+                        Our Services
+                    </button>
+
+                    <!-- Blog Dropdown (Blog Single, Blog) -->
+                    <div class="relative group">
+                        <button type="button" onclick="switchTemplateView('blog')" data-nav="blog" class="nc-nav-btn px-3.5 py-4 text-gray-200 hover:text-cab-yellow border-b-2 border-transparent flex items-center gap-1.5 transition">
+                            <span>Blog</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div class="hidden group-hover:block absolute left-0 top-full w-44 bg-white text-cab-dark shadow-xl border-t-2 border-cab-yellow py-1.5 z-50 rounded-b-md">
+                            <button type="button" onclick="switchTemplateView('blog-single')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                Blog Single
+                            </button>
+                            <button type="button" onclick="switchTemplateView('blog')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                Blog
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Faq Dropdown (Faq - Default, Faq - Accordion) -->
+                    <div class="relative group">
+                        <button type="button" onclick="switchTemplateView('faq-default')" data-nav="faq-default" class="nc-nav-btn px-3.5 py-4 text-gray-200 hover:text-cab-yellow border-b-2 border-transparent flex items-center gap-1.5 transition">
+                            <span>Faq</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div class="hidden group-hover:block absolute left-0 top-full w-48 bg-white text-cab-dark shadow-xl border-t-2 border-cab-yellow py-1.5 z-50 rounded-b-md">
+                            <button type="button" onclick="switchTemplateView('faq-default')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                Faq - Default
+                            </button>
+                            <button type="button" onclick="switchTemplateView('faq-accordion')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                Faq - Accordion
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pages Dropdown (Online Booking, 404 - Error) -->
+                    <div class="relative group">
+                        <button type="button" onclick="switchTemplateView('online-booking')" data-nav="online-booking" class="nc-nav-btn px-3.5 py-4 text-gray-200 hover:text-cab-yellow border-b-2 border-transparent flex items-center gap-1.5 transition">
+                            <span>Pages</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div class="hidden group-hover:block absolute left-0 top-full w-48 bg-white text-cab-dark shadow-xl border-t-2 border-cab-yellow py-1.5 z-50 rounded-b-md">
+                            <button type="button" onclick="switchTemplateView('online-booking')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                Online Booking
+                            </button>
+                            <button type="button" onclick="switchTemplateView('error-404')" class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-yellow-50 hover:text-cab-gold transition">
+                                404 - Error
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="switchTemplateView('contact')" data-nav="contact" class="nc-nav-btn px-3.5 py-4 text-gray-200 hover:text-cab-yellow border-b-2 border-transparent transition">
+                        Contact US
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button type="button" id="ncMobileMenuBtn" aria-label="Toggle navigation" class="lg:hidden flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white hover:text-cab-yellow py-2">
+                    <i class="fa-solid fa-bars text-base text-cab-yellow"></i>
+                    <span>Toggle navigation</span>
+                </button>
+
+                <!-- Right Yellow "Book For A Ride" Button -->
+                <button type="button" onclick="focusBookingForARide()" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase tracking-wider px-5 h-full flex items-center gap-2 transition">
+                    <i class="fa-solid fa-taxi"></i>
+                    <span>Book For A Ride</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Collapsible Navigation Drawer -->
+        <div id="ncMobileMenu" class="hidden lg:hidden bg-cab-charcoal text-white border-t border-gray-800 px-4 py-4 space-y-2 text-xs font-bold uppercase tracking-wider">
+            <div class="border-b border-gray-800 pb-2">
+                <button type="button" onclick="switchTemplateView('home')" class="block w-full text-left py-1.5 text-cab-yellow">Home 1</button>
+                <button type="button" onclick="switchTemplateView('home2')" class="block w-full text-left py-1.5 text-gray-300 hover:text-cab-yellow">Home 2</button>
+            </div>
+            <button type="button" onclick="switchTemplateView('about')" class="block w-full text-left py-1.5 text-gray-200 hover:text-cab-yellow">About Us</button>
+            <button type="button" onclick="switchTemplateView('services')" class="block w-full text-left py-1.5 text-gray-200 hover:text-cab-yellow">Our Services</button>
+            <div class="border-t border-b border-gray-800 py-2">
+                <button type="button" onclick="switchTemplateView('blog')" class="block w-full text-left py-1.5 text-gray-200 hover:text-cab-yellow">Blog</button>
+                <button type="button" onclick="switchTemplateView('blog-single')" class="block w-full text-left py-1.5 text-gray-300 hover:text-cab-yellow">Blog Single</button>
+            </div>
+            <div class="border-b border-gray-800 pb-2">
+                <button type="button" onclick="switchTemplateView('faq-default')" class="block w-full text-left py-1.5 text-gray-200 hover:text-cab-yellow">Faq - Default</button>
+                <button type="button" onclick="switchTemplateView('faq-accordion')" class="block w-full text-left py-1.5 text-gray-300 hover:text-cab-yellow">Faq - Accordion</button>
+            </div>
+            <div class="border-b border-gray-800 pb-2">
+                <button type="button" onclick="switchTemplateView('online-booking')" class="block w-full text-left py-1.5 text-gray-200 hover:text-cab-yellow">Online Booking</button>
+                <button type="button" onclick="switchTemplateView('error-404')" class="block w-full text-left py-1.5 text-gray-300 hover:text-cab-yellow">404 - Error</button>
+            </div>
+            <button type="button" onclick="switchTemplateView('contact')" class="block w-full text-left py-1.5 text-gray-200 hover:text-cab-yellow">Contact US</button>
+        </div>
+    </header>
+
+    <!-- ==================== PRIMARY NATIONAL CAB VIEW ==================== -->
+    <div id="view-home" class="template-view">
+
+        <!-- ==================== 3. FULL-WIDTH HERO SLIDER ==================== -->
+        <section id="heroSlider" class="relative bg-cab-dark text-white overflow-hidden">
+            <!-- Slide 1 -->
+            <div data-slide="0" class="hero-slide relative min-h-[460px] sm:min-h-[540px] flex items-center">
+                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1600&q=80"
+                     onerror="this.src='https://placehold.co/1600x600/1C1D21/FACC15?text=National+Cab+Hero+Slide+1'"
+                     alt="side-1 A reliable way to travel"
+                     class="absolute inset-0 w-full h-full object-cover opacity-45">
+                <div class="absolute inset-0 bg-gradient-to-r from-cab-dark/95 via-cab-dark/75 to-transparent"></div>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+                    <div class="max-w-2xl space-y-5">
+                        <span class="inline-block bg-cab-yellow text-cab-dark font-heading font-extrabold text-[11px] uppercase tracking-widest px-3 py-1 rounded-sm">
+                            Slide 01 • National Cab Dispatch
+                        </span>
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                            A reliable way to travel
+                        </h1>
+                        <p class="text-gray-200 text-sm sm:text-base leading-relaxed max-w-xl">
+                            Come and listen to a story about a man named Jed a poor mountaineer barely kept his family fed so lets make the most of this beautiful day since we are together it is a beautiful day in this neighborhood a beautiful day for a neighbor
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button type="button" onclick="triggerDirectRideBooking('A reliable way to travel (Purchase Package)', 'Business')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase tracking-wider px-7 py-3.5 rounded-sm shadow-md transition">
+                                Purchase
+                            </button>
+                            <button type="button" onclick="scrollToSection('reasonsSection')" class="border-2 border-white hover:border-cab-yellow hover:bg-cab-yellow hover:text-cab-dark text-white font-heading font-bold text-xs uppercase tracking-wider px-7 py-3.5 rounded-sm transition">
+                                See More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div data-slide="1" class="hero-slide hidden relative min-h-[460px] sm:min-h-[540px] flex items-center">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80"
+                     onerror="this.src='https://placehold.co/1600x600/1C1D21/FACC15?text=National+Cab+Hero+Slide+2'"
+                     alt="side-2 A reliable way to travel"
+                     class="absolute inset-0 w-full h-full object-cover opacity-45">
+                <div class="absolute inset-0 bg-gradient-to-r from-cab-dark/95 via-cab-dark/75 to-transparent"></div>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+                    <div class="max-w-2xl space-y-5">
+                        <span class="inline-block bg-cab-yellow text-cab-dark font-heading font-extrabold text-[11px] uppercase tracking-widest px-3 py-1 rounded-sm">
+                            Slide 02 • 24/7 City & Airport Fleet
+                        </span>
+                        <h2 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                            A reliable way to travel
+                        </h2>
+                        <p class="text-gray-200 text-sm sm:text-base leading-relaxed max-w-xl">
+                            Come and listen to a story about a man named Jed a poor mountaineer barely kept his family fed so lets make the most of this beautiful day since we are together it is a beautiful day in this neighborhood a beautiful day for a neighbor
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button type="button" onclick="triggerDirectRideBooking('A reliable way to travel (Executive Pass)', '3')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase tracking-wider px-7 py-3.5 rounded-sm shadow-md transition">
+                                Purchase
+                            </button>
+                            <button type="button" onclick="scrollToSection('servicesSection')" class="border-2 border-white hover:border-cab-yellow hover:bg-cab-yellow hover:text-cab-dark text-white font-heading font-bold text-xs uppercase tracking-wider px-7 py-3.5 rounded-sm transition">
+                                See More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 1 & Slide 2 Controls -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+                <button type="button" onclick="setHeroSlide(0)" data-hero-dot="0" class="hero-dot px-3.5 py-1.5 rounded-sm text-xs font-heading font-extrabold bg-cab-yellow text-cab-dark shadow transition">
+                    1
+                </button>
+                <button type="button" onclick="setHeroSlide(1)" data-hero-dot="1" class="hero-dot px-3.5 py-1.5 rounded-sm text-xs font-heading font-extrabold bg-white/80 text-cab-dark hover:bg-cab-yellow transition">
+                    2
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. REASONS TO CHOOSE US CAROUSEL ==================== -->
+        <section id="reasonsSection" class="py-16 bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-cab-dark nc-title-border">
+                            Reasons To Choose Us
+                        </h2>
+                    </div>
+
+                    <!-- Prev / Next Controls -->
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="reasonsPrevBtn" class="px-4 py-2 bg-gray-100 hover:bg-cab-yellow text-cab-dark font-heading font-bold text-xs uppercase tracking-wider rounded-sm border border-gray-200 transition">
+                            prev
+                        </button>
+                        <button type="button" id="reasonsNextBtn" class="px-4 py-2 bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase tracking-wider rounded-sm transition">
+                            next
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3-Column Carousel Grid (Rotates across the reasons) -->
+                <div id="reasonsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Populated dynamically via JS from the 3 core cards: Feel The Comfort, Experienced Drivers, Trust And Safety -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. BOOK FOR A RIDE HORIZONTAL BAR ==================== -->
+        <section id="bookForRideSection" class="py-10 bg-cab-yellow border-y border-cab-amber">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-5">
+                    <h2 class="font-heading text-2xl font-extrabold text-cab-dark tracking-tight">
+                        Book For a Ride
+                    </h2>
+                </div>
+
+                <form id="bookForRideForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-3 items-end">
+                    <!-- Name -->
+                    <div class="lg:col-span-1">
+                        <label for="rideName" class="block text-[11px] font-bold uppercase tracking-wider text-cab-dark mb-1">Name</label>
+                        <input type="text" id="rideName" required placeholder="Name"
+                            class="w-full h-11 px-3 bg-white border border-yellow-600/30 rounded-sm text-xs font-medium text-cab-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="lg:col-span-1">
+                        <label for="ridePhone" class="block text-[11px] font-bold uppercase tracking-wider text-cab-dark mb-1">Phone Number</label>
+                        <input type="tel" id="ridePhone" required placeholder="Phone Number"
+                            class="w-full h-11 px-3 bg-white border border-yellow-600/30 rounded-sm text-xs font-medium text-cab-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                    </div>
+
+                    <!-- From -->
+                    <div class="lg:col-span-1">
+                        <label for="rideFrom" class="block text-[11px] font-bold uppercase tracking-wider text-cab-dark mb-1">From</label>
+                        <input type="text" id="rideFrom" required placeholder="From"
+                            class="w-full h-11 px-3 bg-white border border-yellow-600/30 rounded-sm text-xs font-medium text-cab-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                    </div>
+
+                    <!-- To -->
+                    <div class="lg:col-span-1">
+                        <label for="rideTo" class="block text-[11px] font-bold uppercase tracking-wider text-cab-dark mb-1">To</label>
+                        <input type="text" id="rideTo" required placeholder="To"
+                            class="w-full h-11 px-3 bg-white border border-yellow-600/30 rounded-sm text-xs font-medium text-cab-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                    </div>
+
+                    <!-- Date & Time -->
+                    <div class="lg:col-span-1">
+                        <label for="rideDateTime" class="block text-[11px] font-bold uppercase tracking-wider text-cab-dark mb-1">Date &amp; Time</label>
+                        <input type="datetime-local" id="rideDateTime" required
+                            class="w-full h-11 px-2.5 bg-white border border-yellow-600/30 rounded-sm text-xs font-medium text-cab-dark focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                    </div>
+
+                    <!-- Passenger -->
+                    <div class="lg:col-span-1">
+                        <label for="ridePassenger" class="block text-[11px] font-bold uppercase tracking-wider text-cab-dark mb-1">Passenger</label>
+                        <select id="ridePassenger"
+                            class="w-full h-11 px-2.5 bg-white border border-yellow-600/30 rounded-sm text-xs font-semibold text-cab-dark focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                            <option value="1 Passenger">1 Passenger</option>
+                            <option value="2 Passengers">2 Passengers</option>
+                            <option value="3 Passengers">3 Passengers</option>
+                            <option value="4 Passengers">4 Passengers</option>
+                            <option value="5+ Passengers">5+ Passengers</option>
+                        </select>
+                    </div>
+
+                    <!-- Class (Business, 2, 3, 4) -->
+                    <div class="lg:col-span-1">
+                        <label for="rideClass" class="block text-[11px] font-bold uppercase tracking-wider text-cab-dark mb-1">Class</label>
+                        <select id="rideClass"
+                            class="w-full h-11 px-2.5 bg-white border border-yellow-600/30 rounded-sm text-xs font-semibold text-cab-dark focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                            <option value="Business">Business</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+
+                    <!-- Book Your Trip Button -->
+                    <div class="lg:col-span-1">
+                        <button type="submit"
+                            class="w-full h-11 bg-cab-dark hover:bg-black text-cab-yellow font-heading font-extrabold text-xs uppercase tracking-wider rounded-sm shadow transition flex items-center justify-center gap-1.5">
+                            <span>Book Your Trip</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 6. WE DO MORE THAN YOU WISH SERVICES ==================== -->
+        <section id="servicesSection" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-cab-dark nc-title-border">
+                        We Do More Than You Wish
+                    </h2>
+                    <p class="text-gray-600 text-sm mt-4 leading-relaxed">
+                        The mate was a mighty sailin man the Skipper brave and sure. Five passengers set sail that day for a three hour tour a three hour tour.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Home Pickup -->
+                    <div class="border border-gray-200 rounded-sm p-6 hover:border-cab-yellow transition group bg-white">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-sm bg-yellow-50 border border-cab-yellow text-cab-gold flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-house"></i>
+                            </div>
+                            <span class="text-[11px] font-mono uppercase text-gray-400">home-pickup</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-cab-dark mb-2">Home Pickup</h3>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-5">
+                            Come and dance on our floor. Take a step that is new. We've a loveable space that needs your face threes company too.
+                        </p>
+                        <button type="button" onclick="openServiceDetail('Home Pickup', 'Come and dance on our floor. Take a step that is new. We\'ve a loveable space that needs your face threes company too.', 'Business')" class="text-xs font-heading font-extrabold uppercase tracking-wider text-cab-dark hover:text-cab-gold inline-flex items-center gap-1.5 transition">
+                            <span>Read More</span>
+                            <i class="fa-solid fa-arrow-right text-cab-amber"></i>
+                        </button>
+                    </div>
+
+                    <!-- Airport Transportation -->
+                    <div class="border border-gray-200 rounded-sm p-6 hover:border-cab-yellow transition group bg-white">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-sm bg-yellow-50 border border-cab-yellow text-cab-gold flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </div>
+                            <span class="text-[11px] font-mono uppercase text-gray-400">airport</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-cab-dark mb-2">Airport Transportation</h3>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-5">
+                            Come and dance on our floor. Take a step that is new. We've a loveable space that needs your face threes company too.
+                        </p>
+                        <button type="button" onclick="openServiceDetail('Airport Transportation', 'Come and dance on our floor. Take a step that is new. We\'ve a loveable space that needs your face threes company too.', '3')" class="text-xs font-heading font-extrabold uppercase tracking-wider text-cab-dark hover:text-cab-gold inline-flex items-center gap-1.5 transition">
+                            <span>Read More</span>
+                            <i class="fa-solid fa-arrow-right text-cab-amber"></i>
+                        </button>
+                    </div>
+
+                    <!-- Company Contract -->
+                    <div class="border border-gray-200 rounded-sm p-6 hover:border-cab-yellow transition group bg-white">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-sm bg-yellow-50 border border-cab-yellow text-cab-gold flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <span class="text-[11px] font-mono uppercase text-gray-400">company-contract</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-cab-dark mb-2">Company Contract</h3>
+                        <p class="text-gray-600 text-xs leading-relaxed mb-5">
+                            Got a dream and we just know now we are gonna make us dream come and we know flipper lives in a world
+                        </p>
+                        <button type="button" onclick="openServiceDetail('Company Contract', 'Got a dream and we just know now we are gonna make us dream come and we know flipper lives in a world', 'Business')" class="text-xs font-heading font-extrabold uppercase tracking-wider text-cab-dark hover:text-cab-gold inline-flex items-center gap-1.5 transition">
+                            <span>Read More</span>
+                            <i class="fa-solid fa-arrow-right text-cab-amber"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Extra Note + More Service CTA -->
+                <div id="tariffs-section" class="mt-10 pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <p class="text-xs text-gray-600 max-w-2xl">
+                        No one you see is smarter than he. The mate was a mighty sailin man Skip brave and sure Five
+                    </p>
+                    <button type="button" onclick="switchTemplateView('services')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-sm transition shrink-0">
+                        More Service
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. DRIVERS ON YOUR SERVICE CAROUSEL ==================== -->
+        <section id="driversSection" class="py-16 bg-cab-soft border-t border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-cab-dark nc-title-border">
+                            Drivers On Your Service
+                        </h2>
+                    </div>
+
+                    <!-- Prev / Next Controls -->
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="driversPrevBtn" class="px-4 py-2 bg-white hover:bg-cab-yellow text-cab-dark font-heading font-bold text-xs uppercase tracking-wider rounded-sm border border-gray-200 transition">
+                            prev
+                        </button>
+                        <button type="button" id="driversNextBtn" class="px-4 py-2 bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase tracking-wider rounded-sm transition">
+                            next
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drivers Carousel Cards + "We Are Hiring" Card -->
+                <div id="driversGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. WORDS FROM OUR CUSTOMERS ==================== -->
+        <section class="py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-block mb-6">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-cab-dark nc-title-border nc-title-border-center">
+                        Words from Our Customers
+                    </h2>
+                    <div class="w-16 h-0.5 bg-cab-yellow mx-auto mt-2"></div>
+                </div>
+
+                <div class="bg-cab-soft border border-gray-200 rounded-sm p-8 sm:p-10 relative">
+                    <i class="fa-solid fa-quote-left text-3xl text-cab-yellow mb-4 block"></i>
+                    <p class="text-gray-700 text-sm sm:text-base italic leading-relaxed max-w-2xl mx-auto">
+                        Now the world do not move to the beat of just one drum what might be right for you may not be right for some makin their way the only way they know how that's just a little bit more than the law will allow wouldn't you like
+                    </p>
+                    <div class="mt-6">
+                        <div class="font-heading font-extrabold text-base text-cab-dark">Thomas Knoll</div>
+                        <div class="text-xs text-cab-gold font-semibold uppercase tracking-wider mt-0.5">Verified Rider</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. STATISTICS BAR ==================== -->
+        <section id="statsSection" class="py-14 bg-cab-dark text-white border-t-4 border-cab-yellow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <!-- Successful Drives -->
+                    <div class="p-4">
+                        <div class="statistics-icon w-12 h-12 mx-auto mb-3 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-taxi"></i>
+                        </div>
+                        <div data-target="18450" class="stat-counter font-heading text-3xl sm:text-4xl font-extrabold text-cab-yellow">0</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-gray-300 mt-1">Successful Drives</div>
+                    </div>
+
+                    <!-- Happy Customers -->
+                    <div class="p-4">
+                        <div class="statistics-icon w-12 h-12 mx-auto mb-3 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-face-smile"></i>
+                        </div>
+                        <div data-target="12920" class="stat-counter font-heading text-3xl sm:text-4xl font-extrabold text-cab-yellow">0</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-gray-300 mt-1">Happy Customers</div>
+                    </div>
+
+                    <!-- Talented Drivers -->
+                    <div class="p-4">
+                        <div class="statistics-icon w-12 h-12 mx-auto mb-3 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <div data-target="245" class="stat-counter font-heading text-3xl sm:text-4xl font-extrabold text-cab-yellow">0</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-gray-300 mt-1">Talented Drivers</div>
+                    </div>
+
+                    <!-- Cities Covered -->
+                    <div class="p-4">
+                        <div class="statistics-icon w-12 h-12 mx-auto mb-3 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+                        <div data-target="68" class="stat-counter font-heading text-3xl sm:text-4xl font-extrabold text-cab-yellow">0</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-gray-300 mt-1">Cities Covered</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 10. GET OUR MOBLIE APP SECTION ==================== -->
+        <section class="py-16 bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-cab-dark nc-title-border">
+                            Get Our Moblie App
+                        </h2>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Brady Bunch the Brady Bunch that's the way we all became the Brady Bunch. Goodbye gray sky
+                        </p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            There's nothing can hold Me when I hold you. Feels so right it cant be wrong. Rockin' and rollin' all week long.
+                        </p>
+
+                        <!-- Google Play & App Store Badges -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button type="button" onclick="openUtilityModal('Google Play Store', 'Download the National Cab Android app from Google Play for one-tap yellow cab dispatch and live GPS tracking.')" class="bg-cab-dark hover:bg-black text-white px-5 py-3 rounded-sm flex items-center gap-3 border border-gray-800 transition">
+                                <i class="fa-brands fa-google-play text-2xl text-cab-yellow"></i>
+                                <div class="text-left">
+                                    <span class="block text-[10px] uppercase text-gray-400">Get it on</span>
+                                    <span class="font-heading font-bold text-sm">google-play</span>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="openUtilityModal('Apple App Store', 'Download the National Cab iOS app from the App Store for instant receipts, fare estimates, and 24/7 support.')" class="bg-cab-dark hover:bg-black text-white px-5 py-3 rounded-sm flex items-center gap-3 border border-gray-800 transition">
+                                <i class="fa-brands fa-apple text-2xl text-cab-yellow"></i>
+                                <div class="text-left">
+                                    <span class="block text-[10px] uppercase text-gray-400">Download on the</span>
+                                    <span class="font-heading font-bold text-sm">app-store.png</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Smartphone Visual -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="app w-64 bg-cab-dark rounded-[2rem] p-3 border-4 border-gray-800 shadow-2xl">
+                            <div class="w-16 h-1.5 bg-gray-700 rounded-full mx-auto mb-2.5"></div>
+                            <div class="bg-white rounded-[1.4rem] overflow-hidden text-cab-dark">
+                                <div class="bg-cab-yellow px-4 py-3 flex items-center justify-between">
+                                    <span class="font-heading font-extrabold text-xs uppercase">National Cab App</span>
+                                    <i class="fa-solid fa-taxi text-sm"></i>
+                                </div>
+                                <div class="p-4 space-y-3 text-xs">
+                                    <div class="bg-gray-50 border border-gray-200 p-2.5 rounded-sm">
+                                        <span class="text-[10px] font-bold uppercase text-gray-400 block">Pickup</span>
+                                        <span class="font-semibold">A12 - Design Street, Omaha</span>
+                                    </div>
+                                    <div class="bg-gray-50 border border-gray-200 p-2.5 rounded-sm">
+                                        <span class="text-[10px] font-bold uppercase text-gray-400 block">Drop-off</span>
+                                        <span class="font-semibold">Omaha Eppley Airport</span>
+                                    </div>
+                                    <button type="button" onclick="focusBookingForARide()" class="w-full bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-[11px] uppercase py-2.5 rounded-sm transition">
+                                        Book Ride Now
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border border-gray-700 mx-auto mt-2.5 flex items-center justify-center text-gray-500 text-xs">
+                                <i class="fa-solid fa-taxi"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 11. RECENT UPDATES FROM OUR BLOG ==================== -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-cab-dark nc-title-border">
+                        Recent Updates From Our Blog
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Blog 1 -->
+                    <article class="blog-1 border border-gray-200 rounded-sm overflow-hidden bg-white flex flex-col justify-between hover:border-cab-yellow transition">
+                        <div>
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/800x450/FEFCE8/1C1D21?text=Well+Trained+Drivers+On+Duty'"
+                                     alt="Well Trained Drivers On Duty"
+                                     class="w-full h-full object-cover">
+                                <span class="photo absolute top-3 left-3 bg-cab-yellow text-cab-dark font-heading font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-sm">
+                                    photo
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-500 mb-2">
+                                    <span>Posted By Admin</span>
+                                    <span>•</span>
+                                    <span>Comments14</span>
+                                    <span>•</span>
+                                    <span>On 22 Aug 2015</span>
+                                </div>
+                                <div class="text-[11px] font-semibold text-cab-gold mb-2">
+                                    Cab Taxi Rent Hire Trip
+                                </div>
+                                <h3 class="font-heading text-lg font-bold text-cab-dark mb-2">
+                                    Well Trained Drivers On Duty
+                                </h3>
+                                <p class="text-gray-600 text-xs leading-relaxed">
+                                    Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button type="button" onclick="openBlogPostModal('Well Trained Drivers On Duty', 'Posted By Admin • Comments14 • On 22 Aug 2015', 'Cab Taxi Rent Hire Trip', 'Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a — All National Cab drivers complete comprehensive city route mastery, passenger care training, and safety checks before taking duty.')" class="text-xs font-heading font-extrabold uppercase tracking-wider text-cab-dark hover:text-cab-gold inline-flex items-center gap-1.5">
+                                <span>Read More</span>
+                                <i class="fa-solid fa-arrow-right text-cab-amber"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Blog 2 -->
+                    <article class="blog-1 border border-gray-200 rounded-sm overflow-hidden bg-white flex flex-col justify-between hover:border-cab-yellow transition">
+                        <div>
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/800x450/FEFCE8/1C1D21?text=Got+The+Airport+Shuttle+Contract'"
+                                     alt="Got The Airport Shuttle Contract"
+                                     class="w-full h-full object-cover">
+                                <span class="video absolute top-3 left-3 bg-cab-dark text-cab-yellow font-heading font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-sm">
+                                    video
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-500 mb-2">
+                                    <span>Posted By Admin</span>
+                                    <span>•</span>
+                                    <span>Comments22</span>
+                                    <span>•</span>
+                                    <span>On 14 Sep 2015</span>
+                                </div>
+                                <div class="text-[11px] font-semibold text-cab-gold mb-2">
+                                    Pickup Airport paid
+                                </div>
+                                <h3 class="font-heading text-lg font-bold text-cab-dark mb-2">
+                                    Got The Airport Shuttle Contract
+                                </h3>
+                                <p class="text-gray-600 text-xs leading-relaxed">
+                                    Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button type="button" onclick="openBlogPostModal('Got The Airport Shuttle Contract', 'Posted By Admin • Comments22 • On 14 Sep 2015', 'Pickup Airport paid', 'Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a — National Cab expands 24/7 terminal pickups with real-time flight monitoring and instant printed receipts.')" class="text-xs font-heading font-extrabold uppercase tracking-wider text-cab-dark hover:text-cab-gold inline-flex items-center gap-1.5">
+                                <span>Read More</span>
+                                <i class="fa-solid fa-arrow-right text-cab-amber"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Blog 3 -->
+                    <article class="blog-1 border border-gray-200 rounded-sm overflow-hidden bg-white flex flex-col justify-between hover:border-cab-yellow transition">
+                        <div>
+                            <div class="relative h-48 bg-gray-100 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/800x450/FEFCE8/1C1D21?text=Why+Should+Companies+Offer+Taxi'"
+                                     alt="Why Should Companies Offer Taxi"
+                                     class="w-full h-full object-cover">
+                                <span class="photo absolute top-3 left-3 bg-cab-yellow text-cab-dark font-heading font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-sm">
+                                    photo
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-500 mb-2">
+                                    <span>Posted By Admin</span>
+                                    <span>•</span>
+                                    <span>Comments16</span>
+                                    <span>•</span>
+                                    <span>On 30 Oct 2015</span>
+                                </div>
+                                <div class="text-[11px] font-semibold text-cab-gold mb-2">
+                                    City Service Taxi Cab
+                                </div>
+                                <h3 class="font-heading text-lg font-bold text-cab-dark mb-2">
+                                    Why Should Companies Offer Taxi
+                                </h3>
+                                <p class="text-gray-600 text-xs leading-relaxed">
+                                    Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button type="button" onclick="openBlogPostModal('Why Should Companies Offer Taxi', 'Posted By Admin • Comments16 • On 30 Oct 2015', 'City Service Taxi Cab', 'Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a — Corporate cab contracts keep employees punctual, safe, and productive with consolidated billing.')" class="text-xs font-heading font-extrabold uppercase tracking-wider text-cab-dark hover:text-cab-gold inline-flex items-center gap-1.5">
+                                <span>Read More</span>
+                                <i class="fa-solid fa-arrow-right text-cab-amber"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== SECONDARY VIEWS (SWITCHED VIA NAVBAR) ==================== -->
+    <!-- About Us View -->
+    <section id="view-about" class="template-view hidden py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cab-gold">National Cab</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-cab-dark mt-1">About Us</h2>
+                </div>
+                <button type="button" onclick="switchTemplateView('home')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2.5 rounded-sm">
+                    Back to Home
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Hello we are Comre. We are here to provide you the best offers through our coupons. Hello we are We are here to provide you coupons. Located at A12 - Design Street, Omaha, United States, National Cab operates 24/7 with licensed drivers, GPS tracking, and instant receipts.
+                </p>
+                <div class="bg-cab-soft border border-gray-200 p-6 rounded-sm">
+                    <h3 class="font-heading font-bold text-base text-cab-dark mb-3">Quick Booking Dispatch</h3>
+                    <button type="button" onclick="triggerDirectRideBooking('A12 - Design Street, Omaha', 'Omaha City Center', 'Business')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase px-6 py-3 rounded-sm">
+                        Book For A Ride &amp; Print Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services View -->
+    <section id="view-services" class="template-view hidden py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cab-gold">We Do More Than You Wish</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-cab-dark mt-1">Our Services</h2>
+                </div>
+                <button type="button" onclick="switchTemplateView('home')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2.5 rounded-sm">
+                    Back to Home
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border border-gray-200 p-6 rounded-sm">
+                    <h3 class="font-heading font-bold text-lg text-cab-dark mb-2">Home Pickup</h3>
+                    <p class="text-xs text-gray-600 mb-4">Come and dance on our floor. Take a step that is new. We've a loveable space that needs your face threes company too.</p>
+                    <button type="button" onclick="triggerDirectRideBooking('Home Pickup', 'City Destination', 'Business')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2 rounded-sm">
+                        Book &amp; Receipt
+                    </button>
+                </div>
+                <div class="border border-gray-200 p-6 rounded-sm">
+                    <h3 class="font-heading font-bold text-lg text-cab-dark mb-2">Airport Transportation</h3>
+                    <p class="text-xs text-gray-600 mb-4">Come and dance on our floor. Take a step that is new. We've a loveable space that needs your face threes company too.</p>
+                    <button type="button" onclick="triggerDirectRideBooking('A12 - Design Street, Omaha', 'Airport Terminal', '3')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2 rounded-sm">
+                        Book &amp; Receipt
+                    </button>
+                </div>
+                <div class="border border-gray-200 p-6 rounded-sm">
+                    <h3 class="font-heading font-bold text-lg text-cab-dark mb-2">Company Contract</h3>
+                    <p class="text-xs text-gray-600 mb-4">Got a dream and we just know now we are gonna make us dream come and we know flipper lives in a world</p>
+                    <button type="button" onclick="triggerDirectRideBooking('Corporate HQ', 'Client Meeting Venue', '4')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2 rounded-sm">
+                        Book &amp; Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Blog Single View -->
+    <section id="view-blog" class="template-view hidden py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cab-gold">Recent Updates From Our Blog</span>
+                    <h2 id="blogViewHeading" class="font-heading text-3xl font-extrabold text-cab-dark mt-1">Blog</h2>
+                </div>
+                <button type="button" onclick="switchTemplateView('home')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2.5 rounded-sm">
+                    Back to Home
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border border-gray-200 p-6 rounded-sm">
+                    <span class="text-[11px] font-bold uppercase text-cab-gold">photo • 22 Aug 2015</span>
+                    <h3 class="font-heading font-bold text-lg text-cab-dark mt-1 mb-2">Well Trained Drivers On Duty</h3>
+                    <p class="text-xs text-gray-600">Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a</p>
+                </div>
+                <div class="border border-gray-200 p-6 rounded-sm">
+                    <span class="text-[11px] font-bold uppercase text-cab-gold">video • 14 Sep 2015</span>
+                    <h3 class="font-heading font-bold text-lg text-cab-dark mt-1 mb-2">Got The Airport Shuttle Contract</h3>
+                    <p class="text-xs text-gray-600">Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a</p>
+                </div>
+                <div class="border border-gray-200 p-6 rounded-sm">
+                    <span class="text-[11px] font-bold uppercase text-cab-gold">photo • 30 Oct 2015</span>
+                    <h3 class="font-heading font-bold text-lg text-cab-dark mt-1 mb-2">Why Should Companies Offer Taxi</h3>
+                    <p class="text-xs text-gray-600">Fleeing from the Cylon tyranny the last Battlestar leads a rag tag fugitive fleet on a lonely quest a</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Default & Accordion View -->
+    <section id="view-faq" class="template-view hidden py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cab-gold">National Cab Help</span>
+                    <h2 id="faqViewHeading" class="font-heading text-3xl font-extrabold text-cab-dark mt-1">Faq - Default</h2>
+                </div>
+                <button type="button" onclick="switchTemplateView('home')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2.5 rounded-sm">
+                    Back to Home
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-sm p-4">
+                    <button type="button" onclick="toggleFaqItem(this)" class="w-full flex items-center justify-between text-left font-heading font-bold text-sm text-cab-dark">
+                        <span>How do I get an instant booking receipt?</span>
+                        <i class="fa-solid fa-chevron-down text-cab-gold text-xs"></i>
+                    </button>
+                    <p class="faq-answer text-xs text-gray-600 mt-3 leading-relaxed">
+                        Fill out the "Book For a Ride" bar on the homepage or click "Book Your Trip" / "Book For A Ride" and your Official Booking Receipt modal opens immediately with a printable view.
+                    </p>
+                </div>
+                <div class="border border-gray-200 rounded-sm p-4">
+                    <button type="button" onclick="toggleFaqItem(this)" class="w-full flex items-center justify-between text-left font-heading font-bold text-sm text-cab-dark">
+                        <span>What vehicle classes are available?</span>
+                        <i class="fa-solid fa-chevron-down text-cab-gold text-xs"></i>
+                    </button>
+                    <p class="faq-answer text-xs text-gray-600 mt-3 leading-relaxed">
+                        You can choose Business, 2, 3, or 4 in the Class selector along with SUV, Sedan, and Limousine driver options.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Booking View -->
+    <section id="view-online-booking" class="template-view hidden py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cab-gold">Pages • Online Booking</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-cab-dark mt-1">Online Booking</h2>
+                </div>
+                <button type="button" onclick="switchTemplateView('home')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2.5 rounded-sm">
+                    Back to Home
+                </button>
+            </div>
+            <form id="onlineBookingPageForm" class="bg-cab-soft border border-gray-200 p-6 sm:p-8 rounded-sm grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Name</label>
+                    <input type="text" id="obName" required placeholder="Passenger Name" class="w-full h-11 px-3 bg-white border border-gray-300 rounded-sm text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Phone Number</label>
+                    <input type="tel" id="obPhone" required placeholder="+(01) 123 456 789" class="w-full h-11 px-3 bg-white border border-gray-300 rounded-sm text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">From</label>
+                    <input type="text" id="obFrom" required placeholder="A12 - Design Street, Omaha" class="w-full h-11 px-3 bg-white border border-gray-300 rounded-sm text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">To</label>
+                    <input type="text" id="obTo" required placeholder="Drop-off Location" class="w-full h-11 px-3 bg-white border border-gray-300 rounded-sm text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Date &amp; Time</label>
+                    <input type="datetime-local" id="obDateTime" required class="w-full h-11 px-3 bg-white border border-gray-300 rounded-sm text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Passenger</label>
+                        <select id="obPassenger" class="w-full h-11 px-2.5 bg-white border border-gray-300 rounded-sm text-xs">
+                            <option value="1 Passenger">1 Passenger</option>
+                            <option value="2 Passengers">2 Passengers</option>
+                            <option value="3 Passengers">3 Passengers</option>
+                            <option value="4 Passengers">4 Passengers</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Class</label>
+                        <select id="obClass" class="w-full h-11 px-2.5 bg-white border border-gray-300 rounded-sm text-xs">
+                            <option value="Business">Business</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="sm:col-span-2 pt-2">
+                    <button type="submit" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-sm">
+                        Book Your Trip
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 404 Error View -->
+    <section id="view-error-404" class="template-view hidden py-20 bg-white text-center">
+        <div class="max-w-xl mx-auto px-4">
+            <div class="font-heading text-6xl font-extrabold text-cab-yellow">404</div>
+            <h2 class="font-heading text-2xl font-bold text-cab-dark mt-2">404 - Error</h2>
+            <p class="text-xs text-gray-600 mt-2 mb-6">The requested route was not found. Return to National Cab or book a ride.</p>
+            <button type="button" onclick="switchTemplateView('home')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase px-6 py-3 rounded-sm">
+                Return To Home
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact US View -->
+    <section id="view-contact" class="template-view hidden py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cab-gold">National Cab</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-cab-dark mt-1">Contact US</h2>
+                </div>
+                <button type="button" onclick="switchTemplateView('home')" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2.5 rounded-sm">
+                    Back to Home
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-3 text-xs text-gray-700 bg-cab-soft p-6 border border-gray-200 rounded-sm">
+                    <div class="font-heading font-bold text-base text-cab-dark">National Cab Headquarters</div>
+                    <p><strong>Address:</strong> A12 - Design Street, Omaha, United States</p>
+                    <p><strong>Phone Customer Support:</strong> + 124 45 76 678 / Call Us Any Time: +(01) 123 456 789</p>
+                    <p><strong>Email:</strong> mail@NationalCab.com</p>
+                </div>
+                <form id="contactViewForm" class="space-y-3">
+                    <input type="text" required placeholder="Your Name" class="w-full h-11 px-3 border border-gray-300 rounded-sm text-xs">
+                    <input type="email" required placeholder="Your Email" class="w-full h-11 px-3 border border-gray-300 rounded-sm text-xs">
+                    <textarea rows="3" required placeholder="Your Message" class="w-full p-3 border border-gray-300 rounded-sm text-xs"></textarea>
+                    <button type="submit" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase px-6 py-3 rounded-sm">
+                        Send Message
+                    </button>
+                    <p id="contactViewMsg" class="hidden text-xs font-semibold text-green-700">Message sent to mail@NationalCab.com.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 12. NEWSLETTER SUBSCRIPTION BAR ==================== -->
+    <section class="py-10 bg-cab-yellow border-t border-b border-cab-amber">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div>
+                <h2 class="font-heading text-2xl font-extrabold text-cab-dark">
+                    Subscribe To Mail!
+                </h2>
+                <p class="text-xs font-medium text-cab-dark/85 mt-1">
+                    Get our Daily email n.ewsletter with Special Services, Updates, Offers and more
+                </p>
+            </div>
+
+            <form id="ncNewsletterForm" class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <input type="email" id="ncNewsletterEmail" required placeholder="Enter your email address"
+                    class="h-11 px-4 bg-white border border-yellow-600/30 rounded-sm text-xs font-medium text-cab-dark sm:w-72 focus:outline-none focus:ring-2 focus:ring-cab-dark">
+                <button type="submit" class="h-11 px-6 bg-cab-dark hover:bg-black text-cab-yellow font-heading font-extrabold text-xs uppercase tracking-wider rounded-sm transition">
+                    SignUp
+                </button>
+            </form>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p id="ncNewsletterStatus" class="hidden text-xs font-bold text-cab-dark mt-2"></p>
+        </div>
+    </section>
+
+    <!-- ==================== 13. DARK FOOTER ==================== -->
+    <footer class="bg-cab-dark text-gray-300 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+
+            <!-- 6 Feature Highlights: We Glad To Offer -->
+            <div>
+                <h3 class="font-heading text-base font-extrabold uppercase tracking-wider text-white mb-6 nc-title-border">
+                    We Glad To Offer
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="ftr bg-cab-charcoal border border-gray-800 p-4 rounded-sm flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center shrink-0 font-bold">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="font-medium text-gray-200">24 / 7 Taxi Service To Any Where Around The City</span>
+                    </div>
+
+                    <div class="ftr bg-cab-charcoal border border-gray-800 p-4 rounded-sm flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center shrink-0 font-bold">
+                            <i class="fa-solid fa-comment-sms"></i>
+                        </div>
+                        <span class="font-medium text-gray-200">Sending Taxi Booking Alert By SMS</span>
+                    </div>
+
+                    <div class="ftr bg-cab-charcoal border border-gray-800 p-4 rounded-sm flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center shrink-0 font-bold">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                        </div>
+                        <span class="font-medium text-gray-200">GPS Tracking System For Location Guessing</span>
+                    </div>
+
+                    <div class="ftr bg-cab-charcoal border border-gray-800 p-4 rounded-sm flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center shrink-0 font-bold">
+                            <i class="fa-solid fa-print"></i>
+                        </div>
+                        <span class="font-medium text-gray-200">Instant Printed Bills In Car On Departure</span>
+                    </div>
+
+                    <div class="ftr bg-cab-charcoal border border-gray-800 p-4 rounded-sm flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center shrink-0 font-bold">
+                            <i class="fa-solid fa-newspaper"></i>
+                        </div>
+                        <span class="font-medium text-gray-200">Magazine And News Papers For Reading On Ride</span>
+                    </div>
+
+                    <div class="ftr bg-cab-charcoal border border-gray-800 p-4 rounded-sm flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center shrink-0 font-bold">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <span class="font-medium text-gray-200">Credit And Debit Card Payment Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Columns: About Us, Address/Phone/Mail, Links -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-gray-800">
+                <!-- About Us -->
+                <div>
+                    <h4 class="font-heading text-sm font-extrabold uppercase tracking-wider text-white mb-4">
+                        about Us
+                    </h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Hello we are Comre. We are here to provide you the best offers through our coupons. Hello we are We are here to provide you coupons.
+                    </p>
+                </div>
+
+                <!-- Address, Phone Customer Support, Mail Email -->
+                <div class="space-y-2.5">
+                    <h4 class="font-heading text-sm font-extrabold uppercase tracking-wider text-white mb-4">
+                        Contact Info
+                    </h4>
+                    <p class="text-gray-300">
+                        <strong class="text-cab-yellow">Address</strong> A12 - Design Street, Omaha, United States
+                    </p>
+                    <p class="text-gray-300">
+                        <strong class="text-cab-yellow">Phone</strong> Customer Support : + 124 45 76 678
+                    </p>
+                    <p class="text-gray-300">
+                        <strong class="text-cab-yellow">Mail</strong> Email : <a href="mailto:mail@NationalCab.com" class="hover:text-cab-yellow underline">mail@NationalCab.com</a>
+                    </p>
+                </div>
+
+                <!-- Faq / News / Client Support Links -->
+                <div>
+                    <h4 class="font-heading text-sm font-extrabold uppercase tracking-wider text-white mb-4">
+                        Quick Links
+                    </h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <button type="button" onclick="switchTemplateView('faq-default')" class="hover:text-cab-yellow transition">
+                                Faq
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="switchTemplateView('blog')" class="hover:text-cab-yellow transition">
+                                News
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="switchTemplateView('contact')" class="hover:text-cab-yellow transition">
+                                Client Support
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Copyright Strip -->
+        <div class="bg-black/40 border-t border-gray-800 py-4 text-center text-gray-400 text-xs">
+            <div class="max-w-7xl mx-auto px-4">
+                copyrights &copy; 2015 National Cab. All rights reserved
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 14. PRINTABLE OFFICIAL BOOKING RECEIPT MODAL ==================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 overflow-y-auto">
+        <div id="printableReceipt" class="bg-white text-cab-dark rounded-sm max-w-xl w-full border-2 border-cab-dark shadow-2xl overflow-hidden my-auto">
+            <!-- Header -->
+            <div class="bg-cab-dark text-white px-6 py-5 border-b-4 border-cab-yellow flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-taxi"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading text-lg font-extrabold tracking-tight">
+                            National <span class="text-cab-yellow">Cab</span>
+                        </div>
+                        <div class="text-[11px] uppercase tracking-wider text-gray-300">
+                            Official Booking Receipt • Always there for you
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="inline-block bg-cab-yellow text-cab-dark font-heading font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-sm">
+                        Confirmed
+                    </span>
+                    <div id="receiptRefId" class="font-mono text-xs text-cab-yellow font-bold mt-1">#NC-201501</div>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 space-y-5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cab-soft border border-gray-200 p-4 rounded-sm">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-gray-400">Passenger Name</span>
+                        <strong id="receiptPassengerName" class="text-sm text-cab-dark">-</strong>
+                        <span class="block text-[10px] font-bold uppercase text-gray-400 mt-2">Phone Number</span>
+                        <span id="receiptPassengerPhone" class="font-semibold text-gray-700">-</span>
+                    </div>
+                    <div class="sm:text-right">
+                        <span class="block text-[10px] font-bold uppercase text-gray-400">Date &amp; Time</span>
+                        <strong id="receiptDateTime" class="text-xs text-cab-dark">-</strong>
+                        <span class="block text-[10px] font-bold uppercase text-gray-400 mt-2">Class / Passengers</span>
+                        <span id="receiptClassPax" class="font-semibold text-cab-gold">-</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-b border-dashed border-gray-300 py-4 space-y-2.5">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">From:</span>
+                        <strong id="receiptFrom" class="text-cab-dark text-right">-</strong>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">To:</span>
+                        <strong id="receiptTo" class="text-cab-dark text-right">-</strong>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Assigned Driver &amp; Cab:</span>
+                        <strong id="receiptDriverCab" class="text-cab-dark text-right">-</strong>
+                    </div>
+                </div>
+
+                <!-- Fare Breakdown -->
+                <div class="bg-yellow-50/70 border border-cab-yellow/50 p-4 rounded-sm space-y-2">
+                    <div class="flex justify-between text-gray-700">
+                        <span id="receiptBaseLabel">Base Fare (Business):</span>
+                        <strong id="receiptBaseAmt">$12.00</strong>
+                    </div>
+                    <div class="flex justify-between text-gray-700">
+                        <span id="receiptDistanceLabel">Estimated Route &amp; Service (12 km):</span>
+                        <strong id="receiptDistAmt">$24.00</strong>
+                    </div>
+                    <div class="flex justify-between text-gray-700">
+                        <span>Booking &amp; SMS Dispatch Fee:</span>
+                        <strong id="receiptFeeAmt">$2.00</strong>
+                    </div>
+                    <div class="flex justify-between border-t border-cab-yellow pt-2.5 text-sm items-center">
+                        <span class="font-heading font-extrabold text-cab-dark uppercase">Total Fare</span>
+                        <strong id="receiptTotalAmt" class="font-heading text-xl font-extrabold text-cab-dark">$38.00</strong>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-gray-500 text-center">
+                    National Cab • A12 - Design Street, Omaha, United States • Call Us Any Time: +(01) 123 456 789
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="no-print grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" id="printReceiptBtn" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase tracking-wider py-3 rounded-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print Receipt</span>
+                    </button>
+                    <button type="button" id="closeReceiptBtn" class="bg-cab-dark hover:bg-black text-white font-heading font-bold text-xs uppercase tracking-wider py-3 rounded-sm transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INFO / ARTICLE MODAL (READ MORE & UTILITY LINKS) ==================== -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+        <div class="bg-white text-cab-dark rounded-sm max-w-lg w-full border-t-4 border-cab-yellow shadow-2xl p-6 space-y-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="infoModalMeta" class="text-[11px] font-bold uppercase tracking-wider text-cab-gold">National Cab</span>
+                    <h3 id="infoModalTitle" class="font-heading text-xl font-extrabold text-cab-dark mt-0.5">Title</h3>
+                </div>
+                <button type="button" id="closeInfoModalBtn" aria-label="Close modal" class="text-gray-400 hover:text-cab-dark text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="infoModalBody" class="text-xs text-gray-600 leading-relaxed"></p>
+            <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+                <button type="button" id="infoModalBookBtn" class="bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-xs uppercase px-5 py-2.5 rounded-sm transition">
+                    Book For A Ride
+                </button>
+                <button type="button" id="infoModalDoneBtn" class="bg-gray-100 hover:bg-gray-200 text-cab-dark font-heading font-bold text-xs uppercase px-4 py-2.5 rounded-sm transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Mobile Menu Toggle ---
+            const mobileBtn = document.getElementById('ncMobileMenuBtn');
+            const mobileMenu = document.getElementById('ncMobileMenu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Default Date & Time in "Book For a Ride" Bar ---
+            const rideDateTimeInput = document.getElementById('rideDateTime');
+            const obDateTimeInput = document.getElementById('obDateTime');
+            const nowLocal = new Date();
+            nowLocal.setMinutes(nowLocal.getMinutes() + 30 - nowLocal.getTimezoneOffset());
+            const isoLocal = nowLocal.toISOString().slice(0, 16);
+            rideDateTimeInput.value = isoLocal;
+            if (obDateTimeInput) obDateTimeInput.value = isoLocal;
+
+            // --- Hero Slider (Slide 1 & Slide 2) ---
+            let currentHeroSlide = 0;
+            const heroSlides = document.querySelectorAll('.hero-slide');
+            const heroDots = document.querySelectorAll('.hero-dot');
+
+            window.setHeroSlide = function(index) {
+                currentHeroSlide = index % heroSlides.length;
+                heroSlides.forEach((slide, idx) => {
+                    slide.classList.toggle('hidden', idx !== currentHeroSlide);
+                });
+                heroDots.forEach((dot, idx) => {
+                    if (idx === currentHeroSlide) {
+                        dot.classList.remove('bg-white/80', 'text-cab-dark');
+                        dot.classList.add('bg-cab-yellow', 'text-cab-dark');
+                    } else {
+                        dot.classList.remove('bg-cab-yellow');
+                        dot.classList.add('bg-white/80', 'text-cab-dark');
+                    }
+                });
+            };
+
+            // --- "Reasons To Choose Us" Carousel ---
+            const reasonsData = [
+                {
+                    code: 'choose-us-2',
+                    title: 'Feel The Comfort',
+                    text: 'The first mate and his Skipper too will do their very best to make the others in their tropic island nest the year.',
+                    icon: 'fa-couch'
+                },
+                {
+                    code: 'choose-us-3',
+                    title: 'Experienced Drivers',
+                    text: 'The first mate and his Skipper too will do their very best to make the others in their tropic island nest the year.',
+                    icon: 'fa-user-tie'
+                },
+                {
+                    code: 'choose-us-1',
+                    title: 'Trust And Safety',
+                    text: 'The first mate and his Skipper too will do their very best to make the others in their tropic island nest the year.',
+                    icon: 'fa-shield-halved'
+                }
+            ];
+            let reasonsOffset = 0;
+
+            function renderReasonsCarousel() {
+                const container = document.getElementById('reasonsGrid');
+                container.innerHTML = '';
+                for (let i = 0; i < 3; i++) {
+                    const item = reasonsData[(reasonsOffset + i) % reasonsData.length];
+                    const card = document.createElement('div');
+                    card.className = `${item.code} border border-gray-200 rounded-sm p-6 bg-white hover:border-cab-yellow transition flex flex-col justify-between`;
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-11 h-11 rounded-sm bg-cab-yellow text-cab-dark flex items-center justify-center text-lg">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </div>
+                                <span class="text-[11px] font-mono text-gray-400">${item.code}</span>
+                            </div>
+                            <h3 class="font-heading text-lg font-bold text-cab-dark mb-2">${item.title}</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed mb-5">${item.text}</p>
+                        </div>
+                        <div>
+                            <button type="button" onclick="openServiceDetail('${item.title}', '${item.text}', 'Business')" class="text-xs font-heading font-extrabold uppercase tracking-wider text-cab-dark hover:text-cab-gold inline-flex items-center gap-1.5">
+                                <span>Read More</span>
+                                <i class="fa-solid fa-arrow-right text-cab-amber"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                }
+            }
+            renderReasonsCarousel();
+
+            document.getElementById('reasonsPrevBtn').addEventListener('click', () => {
+                reasonsOffset = (reasonsOffset - 1 + reasonsData.length) % reasonsData.length;
+                renderReasonsCarousel();
+            });
+            document.getElementById('reasonsNextBtn').addEventListener('click', () => {
+                reasonsOffset = (reasonsOffset + 1) % reasonsData.length;
+                renderReasonsCarousel();
+            });
+
+            // --- "Drivers On Your Service" Carousel + "We Are Hiring" Card ---
+            const driversList = [
+                {
+                    memberClass: 'member-3',
+                    name: 'Altrin Mosea',
+                    role: 'SUV Driver',
+                    skill: 'Skill Level: Expert',
+                    cabUnit: 'SUV #NC-303',
+                    initials: 'AM'
+                },
+                {
+                    memberClass: 'member-4',
+                    name: 'Luther King',
+                    role: 'Sedan Driver',
+                    skill: 'Skill Level: Starter',
+                    cabUnit: 'Sedan #NC-404',
+                    initials: 'LK'
+                },
+                {
+                    memberClass: 'member-1',
+                    name: 'William Turner',
+                    role: 'Limousine Driver',
+                    skill: 'Skill Level: Senior',
+                    cabUnit: 'Limo #NC-101',
+                    initials: 'WT'
+                },
+                {
+                    memberClass: 'member-2',
+                    name: 'Johny Roges',
+                    role: 'Sedan Driver',
+                    skill: 'Skill Level: Senior',
+                    cabUnit: 'Sedan #NC-202',
+                    initials: 'JR'
+                }
+            ];
+            let driverOffset = 0;
+
+            function renderDriversCarousel() {
+                const container = document.getElementById('driversGrid');
+                container.innerHTML = '';
+
+                // Render 3 rotating drivers + the "We Are Hiring" card so all 4 fit cleanly in a 4-column row
+                for (let i = 0; i < 3; i++) {
+                    const drv = driversList[(driverOffset + i) % driversList.length];
+                    const card = document.createElement('div');
+                    card.className = `${drv.memberClass} bg-white border border-gray-200 rounded-sm p-5 text-center hover:border-cab-yellow transition flex flex-col justify-between`;
+                    card.innerHTML = `
+                        <div>
+                            <div class="w-16 h-16 rounded-full bg-cab-yellow text-cab-dark font-heading font-extrabold text-xl flex items-center justify-center mx-auto mb-3 border-2 border-cab-dark">
+                                ${drv.initials}
+                            </div>
+                            <h3 class="font-heading text-base font-extrabold text-cab-dark">${drv.name}</h3>
+                            <p class="text-xs font-semibold text-gray-600 mt-0.5">${drv.role}</p>
+                            <p class="text-[11px] font-bold text-cab-gold uppercase tracking-wider mt-1">${drv.skill}</p>
+                        </div>
+                        <button type="button" onclick="openBookingReceipt({
+                            name: 'Guest Rider',
+                            phone: '+(01) 123 456 789',
+                            from: 'A12 - Design Street, Omaha, United States',
+                            to: 'City Destination',
+                            dateTime: new Date().toLocaleString(),
+                            passenger: '2 Passengers',
+                            rideClass: 'Business',
+                            driver: '${drv.name} (${drv.cabUnit})'
+                        })" class="mt-4 w-full py-2 bg-cab-soft hover:bg-cab-yellow text-cab-dark font-heading font-bold text-[11px] uppercase tracking-wider border border-gray-200 rounded-sm transition">
+                            Book With Driver
+                        </button>
+                    `;
+                    container.appendChild(card);
+                }
+
+                // "We Are Hiring" card
+                const hiringCard = document.createElement('div');
+                hiringCard.className = 'member-5 bg-cab-dark text-white border-2 border-cab-yellow rounded-sm p-5 text-center flex flex-col justify-between';
+                hiringCard.innerHTML = `
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-cab-yellow text-cab-dark font-heading font-extrabold text-xl flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h3 class="font-heading text-base font-extrabold text-cab-yellow">We Are Hiring</h3>
+                        <p class="text-xs text-gray-300 mt-1">Join National Cab drivers in Omaha</p>
+                        <p class="text-[11px] text-gray-400 mt-2">SUV, Sedan &amp; Limousine licensed drivers welcome.</p>
+                    </div>
+                    <button type="button" onclick="openUtilityModal('We Are Hiring', 'Apply to drive with National Cab at A12 - Design Street, Omaha, United States. Call +(01) 123 456 789 or email mail@NationalCab.com.')" class="mt-4 w-full py-2 bg-cab-yellow hover:bg-cab-amber text-cab-dark font-heading font-extrabold text-[11px] uppercase tracking-wider rounded-sm transition">
+                        Apply Now
+                    </button>
+                `;
+                container.appendChild(hiringCard);
+            }
+            renderDriversCarousel();
+
+            document.getElementById('driversPrevBtn').addEventListener('click', () => {
+                driverOffset = (driverOffset - 1 + driversList.length) % driversList.length;
+                renderDriversCarousel();
+            });
+            document.getElementById('driversNextBtn').addEventListener('click', () => {
+                driverOffset = (driverOffset + 1) % driversList.length;
+                renderDriversCarousel();
+            });
+
+            // --- Animated Statistics Counters ---
+            const counters = document.querySelectorAll('.stat-counter');
+            let statsAnimated = false;
+
+            function animateCounters() {
+                if (statsAnimated) return;
+                const statsSection = document.getElementById('statsSection');
+                if (!statsSection) return;
+                const rect = statsSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    statsAnimated = true;
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+                        const duration = 1200;
+                        const startTime = performance.now();
+
+                        function step(now) {
+                            const progress = Math.min((now - startTime) / duration, 1);
+                            const currentVal = Math.floor(progress * target);
+                            counter.textContent = currentVal.toLocaleString();
+                            if (progress < 1) {
+                                requestAnimationFrame(step);
+                            } else {
+                                counter.textContent = target.toLocaleString() + '+';
+                            }
+                        }
+                        requestAnimationFrame(step);
+                    });
+                }
+            }
+            window.addEventListener('scroll', animateCounters);
+            animateCounters();
+
+            // --- Official Booking Receipt Modal Logic ---
+            const bookingModal = document.getElementById('bookingModal');
+            const closeReceiptBtn = document.getElementById('closeReceiptBtn');
+            const printReceiptBtn = document.getElementById('printReceiptBtn');
+
+            window.openBookingReceipt = function(details) {
+                const classRates = {
+                    'Business': { base: 14.00, perKm: 2.50, label: 'Business Class' },
+                    '2': { base: 8.00, perKm: 1.50, label: 'Class 2' },
+                    '3': { base: 10.00, perKm: 1.85, label: 'Class 3' },
+                    '4': { base: 12.00, perKm: 2.10, label: 'Class 4' }
+                };
+                const selectedClass = details.rideClass || 'Business';
+                const rateInfo = classRates[selectedClass] || classRates['Business'];
+                const estKm = 12;
+                const distCost = estKm * rateInfo.perKm;
+                const feeCost = 2.00;
+                const totalFare = rateInfo.base + distCost + feeCost;
+
+                const refId = '#NC-' + Math.floor(100000 + Math.random() * 900000);
+                const randomDriver = driversList[Math.floor(Math.random() * driversList.length)];
+                const driverLabel = details.driver || `${randomDriver.name} (${randomDriver.cabUnit})`;
+
+                document.getElementById('receiptRefId').textContent = refId;
+                document.getElementById('receiptPassengerName').textContent = details.name || 'Passenger';
+                document.getElementById('receiptPassengerPhone').textContent = details.phone || '+(01) 123 456 789';
+                document.getElementById('receiptDateTime').textContent = (details.dateTime || new Date().toLocaleString()).replace('T', ' ');
+                document.getElementById('receiptClassPax').textContent = `${rateInfo.label} • ${details.passenger || '1 Passenger'}`;
+                document.getElementById('receiptFrom').textContent = details.from || 'A12 - Design Street, Omaha, United States';
+                document.getElementById('receiptTo').textContent = details.to || 'Omaha Central';
+                document.getElementById('receiptDriverCab').textContent = driverLabel;
+
+                document.getElementById('receiptBaseLabel').textContent = `Base Fare (${rateInfo.label}):`;
+                document.getElementById('receiptBaseAmt').textContent = `$${rateInfo.base.toFixed(2)}`;
+                document.getElementById('receiptDistanceLabel').textContent = `Estimated Trip (${estKm} km @ $${rateInfo.perKm.toFixed(2)}/km):`;
+                document.getElementById('receiptDistAmt').textContent = `$${distCost.toFixed(2)}`;
+                document.getElementById('receiptFeeAmt').textContent = `$${feeCost.toFixed(2)}`;
+                document.getElementById('receiptTotalAmt').textContent = `$${totalFare.toFixed(2)}`;
+
+                bookingModal.classList.remove('hidden');
+                bookingModal.classList.add('flex');
+            };
+
+            closeReceiptBtn.addEventListener('click', () => {
+                bookingModal.classList.add('hidden');
+                bookingModal.classList.remove('flex');
+            });
+
+            bookingModal.addEventListener('click', (e) => {
+                if (e.target === bookingModal) {
+                    bookingModal.classList.add('hidden');
+                    bookingModal.classList.remove('flex');
+                }
+            });
+
+            printReceiptBtn.addEventListener('click', () => {
+                window.print();
+            });
+
+            // --- "Book For a Ride" Horizontal Form Submit ---
+            document.getElementById('bookForRideForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                openBookingReceipt({
+                    name: document.getElementById('rideName').value.trim(),
+                    phone: document.getElementById('ridePhone').value.trim(),
+                    from: document.getElementById('rideFrom').value.trim(),
+                    to: document.getElementById('rideTo').value.trim(),
+                    dateTime: document.getElementById('rideDateTime').value,
+                    passenger: document.getElementById('ridePassenger').value,
+                    rideClass: document.getElementById('rideClass').value
+                });
+            });
+
+            // --- Online Booking Page Form Submit ---
+            const obForm = document.getElementById('onlineBookingPageForm');
+            if (obForm) {
+                obForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    openBookingReceipt({
+                        name: document.getElementById('obName').value.trim(),
+                        phone: document.getElementById('obPhone').value.trim(),
+                        from: document.getElementById('obFrom').value.trim(),
+                        to: document.getElementById('obTo').value.trim(),
+                        dateTime: document.getElementById('obDateTime').value,
+                        passenger: document.getElementById('obPassenger').value,
+                        rideClass: document.getElementById('obClass').value
+                    });
+                });
+            }
+
+            // --- Helper for Direct Booking Buttons ("Book For A Ride", "Purchase", etc.) ---
+            window.focusBookingForARide = function() {
+                switchTemplateView('home', 'bookForRideSection');
+                setTimeout(() => {
+                    const nameField = document.getElementById('rideName');
+                    if (nameField) nameField.focus();
+                }, 150);
+            };
+
+            window.triggerDirectRideBooking = function(fromText, toText, rideClass) {
+                const nameVal = document.getElementById('rideName').value.trim() || 'National Cab Rider';
+                const phoneVal = document.getElementById('ridePhone').value.trim() || '+(01) 123 456 789';
+                const dtVal = document.getElementById('rideDateTime').value || isoLocal;
+                const paxVal = document.getElementById('ridePassenger').value || '2 Passengers';
+
+                openBookingReceipt({
+                    name: nameVal,
+                    phone: phoneVal,
+                    from: fromText || 'A12 - Design Street, Omaha, United States',
+                    to: toText || 'City Destination',
+                    dateTime: dtVal,
+                    passenger: paxVal,
+                    rideClass: rideClass || document.getElementById('rideClass').value || 'Business'
+                });
+            };
+
+            // --- Info / Blog Modal ---
+            const infoModal = document.getElementById('infoModal');
+            window.openUtilityModal = function(title, body) {
+                document.getElementById('infoModalMeta').textContent = 'National Cab • Always there for you';
+                document.getElementById('infoModalTitle').textContent = title;
+                document.getElementById('infoModalBody').textContent = body;
+                infoModal.classList.remove('hidden');
+                infoModal.classList.add('flex');
+            };
+
+            window.openServiceDetail = function(title, text, defaultClass) {
+                document.getElementById('infoModalMeta').textContent = `Service / Feature • Class ${defaultClass}`;
+                document.getElementById('infoModalTitle').textContent = title;
+                document.getElementById('infoModalBody').textContent = text;
+                infoModal.classList.remove('hidden');
+                infoModal.classList.add('flex');
+            };
+
+            window.openBlogPostModal = function(title, meta, category, body) {
+                document.getElementById('infoModalMeta').textContent = `${category} • ${meta}`;
+                document.getElementById('infoModalTitle').textContent = title;
+                document.getElementById('infoModalBody').textContent = body;
+                infoModal.classList.remove('hidden');
+                infoModal.classList.add('flex');
+            };
+
+            function closeInfoModal() {
+                infoModal.classList.add('hidden');
+                infoModal.classList.remove('flex');
+            }
+            document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
+            document.getElementById('infoModalDoneBtn').addEventListener('click', closeInfoModal);
+            document.getElementById('infoModalBookBtn').addEventListener('click', () => {
+                const title = document.getElementById('infoModalTitle').textContent;
+                closeInfoModal();
+                triggerDirectRideBooking('A12 - Design Street, Omaha, United States', title, 'Business');
+            });
+
+            // --- View Switching (Keeps Complete National Cab Homepage as Primary Experience) ---
+            window.switchTemplateView = function(viewKey, scrollTargetId) {
+                const allViews = document.querySelectorAll('.template-view');
+                allViews.forEach(v => v.classList.add('hidden'));
+
+                if (viewKey === 'home' || viewKey === 'home2') {
+                    document.getElementById('view-home').classList.remove('hidden');
+                    if (viewKey === 'home2') {
+                        setHeroSlide(1);
+                    }
+                } else if (viewKey === 'about') {
+                    document.getElementById('view-about').classList.remove('hidden');
+                } else if (viewKey === 'services') {
+                    document.getElementById('view-services').classList.remove('hidden');
+                } else if (viewKey === 'blog' || viewKey === 'blog-single') {
+                    document.getElementById('blogViewHeading').textContent = viewKey === 'blog-single' ? 'Blog Single' : 'Blog';
+                    document.getElementById('view-blog').classList.remove('hidden');
+                } else if (viewKey === 'faq-default' || viewKey === 'faq-accordion') {
+                    document.getElementById('faqViewHeading').textContent = viewKey === 'faq-accordion' ? 'Faq - Accordion' : 'Faq - Default';
+                    document.getElementById('view-faq').classList.remove('hidden');
+                } else if (viewKey === 'online-booking') {
+                    document.getElementById('view-online-booking').classList.remove('hidden');
+                } else if (viewKey === 'error-404') {
+                    document.getElementById('view-error-404').classList.remove('hidden');
+                } else if (viewKey === 'contact') {
+                    document.getElementById('view-contact').classList.remove('hidden');
+                }
+
+                mobileMenu.classList.add('hidden');
+
+                if (scrollTargetId) {
+                    setTimeout(() => {
+                        const targetEl = document.getElementById(scrollTargetId);
+                        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+                    }, 80);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            };
+
+            window.scrollToSection = function(sectionId) {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            };
+
+            window.toggleFaqItem = function(btn) {
+                const ans = btn.nextElementSibling;
+                if (ans) ans.classList.toggle('hidden');
+            };
+
+            // --- Newsletter & Contact Forms ---
+            document.getElementById('ncNewsletterForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('ncNewsletterEmail').value.trim();
+                const status = document.getElementById('ncNewsletterStatus');
+                status.textContent = `Subscribed ${email} to National Cab updates and special offers.`;
+                status.classList.remove('hidden');
+                e.target.reset();
+            });
+
+            const contactViewForm = document.getElementById('contactViewForm');
+            if (contactViewForm) {
+                contactViewForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    document.getElementById('contactViewMsg').classList.remove('hidden');
+                    e.target.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
